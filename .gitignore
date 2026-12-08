@@ -1,0 +1,25 @@
+# Gradle and build output
+.gradle/
+build/
+*/build/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Local machine files
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Secrets: never commit these
+*.jks
+*.keystore
+keystore.properties
+.env
+*.key
+*.pem
+*.b64
+
+# Kotlin tooling
+.kotlin/

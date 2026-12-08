@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose draws the real theme. This only sets the window background before the first frame. -->
+    <style name="Theme.Yasmin" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/yasmin_icon_background</item>
+        <item name="android:statusBarColor">@color/yasmin_icon_background</item>
+        <item name="android:navigationBarColor">@color/yasmin_icon_background</item>
+    </style>
+</resources>
