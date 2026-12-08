@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "679766033657",
+    "project_id": "yasmin-ai-ultimate",
+    "storage_bucket": "yasmin-ai-ultimate.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:679766033657:android:4e4f1867f253ea079dce28",
+        "android_client_info": {
+          "package_name": "com.yasmin.ultimate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWBFkwBwgQLISEy6pdcpZyCfj73RAFaNE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
