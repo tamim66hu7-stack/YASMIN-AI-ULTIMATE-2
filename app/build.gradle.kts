@@ -9,7 +9,7 @@ val keystorePath: String? = System.getenv("YASMIN_KEYSTORE_PATH")
 
 android {
     namespace = "com.yasmin.ultimate"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.yasmin.ultimate"
