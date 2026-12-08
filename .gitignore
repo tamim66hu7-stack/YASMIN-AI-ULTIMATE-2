@@ -23,3 +23,4 @@ keystore.properties
 
 # Kotlin tooling
 .kotlin/
+app/google-services.json
