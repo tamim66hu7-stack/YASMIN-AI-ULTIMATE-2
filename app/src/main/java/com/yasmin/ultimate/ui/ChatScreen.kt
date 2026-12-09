@@ -17,7 +17,9 @@ import kotlinx.coroutines.launch
 @Composable
 fun ChatScreen() {
     val service = remember { GeminiService() }
-    val messages = remember { mutableStateListOf<Pair<String, String>>() }
+    val messages = remember {
+        mutableStateListOf<Pair<String, String>>()
+    }
     var input by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -29,7 +31,6 @@ fun ChatScreen() {
             .imePadding()
             .padding(16.dp)
     ) {
-
         Text(
             "YASMIN AI",
             style = MaterialTheme.typography.headlineMedium,
@@ -37,7 +38,6 @@ fun ChatScreen() {
         )
 
         Text("তোমার AI Assistant", color = Color.LightGray)
-
 
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -54,11 +54,11 @@ fun ChatScreen() {
                 ) {
                     Surface(
                         color = if (message.first == "You")
-                            Color(0xFF673AB7) else Color(0xFF30234A),
+                            Color(0xFF673AB7)
+                        else Color(0xFF30234A),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-
-        Text(
+                        Text(
                             message.second,
                             color = Color.White,
                             modifier = Modifier.padding(12.dp)
@@ -68,40 +68,50 @@ fun ChatScreen() {
             }
         }
 
-
         if (loading) {
-
-        Text("ইয়াসমিন উত্তর দিচ্ছে...", color = Color(0xFFE5A4FF))
+            Text(
+                "ইয়াসমিন উত্তর দিচ্ছে...",
+                color = Color(0xFFE5A4FF)
+            )
         }
-
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
                 modifier = Modifier.weight(1f),
-                placeholder = {
-        Text("কিছু লিখো...") },
+                placeholder = { Text("কিছু লিখো...") },
                 enabled = !loading,
                 singleLine = true
             )
+
             Spacer(Modifier.width(8.dp))
+
             Button(
                 enabled = input.isNotBlank() && !loading,
                 onClick = {
                     val question = input.trim()
                     input = ""
                     messages.add("You" to question)
+                    messages.add("Yasmin" to "")
+                    val answerIndex = messages.lastIndex
                     loading = true
+
                     scope.launch {
-                        val answer = service.ask(question)
-                        messages.add("Yasmin" to answer)
+                        val answer = service.askStream(question) { chunk ->
+                            messages[answerIndex] =
+                                "Yasmin" to (messages[answerIndex].second + chunk)
+                        }
+
+                        if (answer.startsWith("Gemini সংযোগে সমস্যা:")) {
+                            messages[answerIndex] = "Yasmin" to answer
+                        }
+
                         loading = false
                     }
                 }
             ) {
-
-        Text("পাঠাও")
+                Text("পাঠাও")
             }
         }
     }
